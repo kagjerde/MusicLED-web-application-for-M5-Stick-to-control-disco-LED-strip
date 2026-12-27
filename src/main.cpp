@@ -738,7 +738,7 @@ void formatDiagnostics(char* output, size_t capacity) {
     const esp_reset_reason_t reason = esp_reset_reason();
     const int currentMode = (int)mode;
     snprintf(output, capacity,
-        "Firmware: MusicLED reset diagnostics v1\n"
+        "Firmware: MusicLED reset diagnostics v2 - output isolation\n"
         "Build: " __DATE__ " " __TIME__ "\n"
         "Uptime seconds: %lu\n"
         "Last reset: %s (%d)\n"
@@ -3707,6 +3707,11 @@ void setup() {
     randomSeed(esp_random());
 
     auto cfg = M5.config();
+    // MusicLED records audio but never plays through the onboard speaker.
+    // Test with the unused speaker path and external 5V output disabled.
+    cfg.internal_spk = false;
+    cfg.internal_mic = true;
+    cfg.output_power = false;
     M5.begin(cfg);
 
     M5.Display.setRotation(1);
